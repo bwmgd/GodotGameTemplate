@@ -1,0 +1,34 @@
+# Written by the `start` skill. Single source of truth for how the studio works.
+project:
+  name: ""
+  studio_id: ""             # optional reverse-DNS segment, e.g. "indie" -> com.indie.mygame
+  stage: concept            # concept | brief | art | planned | production | release
+engine:
+  name: godot
+  version: "auto"           # "auto" (detected from `godot --version`) or explicit "4.x"
+  root: game
+  godot:
+    language: gdscript
+    dimension: ""           # 2d | 3d (3d overlays Node3D starter scene + Jolt Physics)
+    renderer: ""            # compatibility | mobile | forward_plus
+display:
+  orientation: ""           # portrait | landscape
+  width: 0                  # 0 = orientation default (portrait 720x1280, landscape 1280x720)
+  height: 0
+platforms:
+  primary: ""               # e.g. android | windows | web | wechat | douyin | ios | macos
+  planned: []               # additional target platforms beyond primary
+rigor: light                # light | full
+workflow:
+  loop_mode: interactive        # interactive | autonomous (product->design->code<->test->product/design acceptance->regression)
+  execution_mode: serial        # serial | swarm (DAG waves >= 2 + spec-first parallelism + look-ahead design)
+  auto_advance_scope: milestone # milestone | full
+  outer_loop_max_rejections: 2  # max product/design acceptance rejections per task before halting
+art:
+  direction: ""             # chosen in art-direction (e.g. stylized | pixel | minimal-vector | hand-drawn | realistic-pbr)
+swarm:
+  worker_model: ""          # empty = coordinator's model
+  verifier_model: ""        # a DIFFERENT model from the model picker, for cross-model review
+escalation:
+  pro_after_rejections: 2   # re-run dev on model "pro" after this many verifier FAILs
+  boost_after_rejections: 3 # then suggest /boost to the user

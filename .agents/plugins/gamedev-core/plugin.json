@@ -1,0 +1,11 @@
+{
+  "name": "gamedev-core",
+  "displayName": "GameDev Studio Core",
+  "description": "Game studio team of a lead plus dev, asset-producer, and verifier subagents with the kickoff-to-release workflow for Godot 4 games.",
+  "version": "0.1.0",
+  "suggestedPrompts": [
+    "开始一个新的游戏项目",
+    "下一步该做什么？",
+    "实现下一个任务"
+  ]
+}

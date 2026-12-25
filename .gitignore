@@ -1,0 +1,40 @@
+# Build & Godot generated outputs
+/build/
+game/.godot/
+game/.import/
+game/export/
+*.apk
+*.aab
+*.ipa
+*.pck
+*.wasm
+*.dmg
+*.exe
+
+# Secrets, signing keys & local environment
+export_credentials.cfg
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Python & caches
+__pycache__/
+*.py[cod]
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+*.swp
+*.swo
+*.log
+!production/qa/**/*.log
+*~

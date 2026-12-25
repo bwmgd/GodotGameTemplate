@@ -1,0 +1,6 @@
+{
+  "name": "gamedev-godot",
+  "displayName": "GameDev Godot Toolkit",
+  "description": "Godot 4.x GDScript multi-platform toolkit (Android, Desktop, Web, iOS, and optional WeChat/Douyin Mini Games) with rendering clarity guidance and vendored Godot skills.",
+  "version": "0.1.0"
+}

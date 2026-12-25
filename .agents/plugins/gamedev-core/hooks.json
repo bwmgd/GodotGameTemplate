@@ -1,0 +1,11 @@
+{
+  "gamedev-session-context": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python hooks/session_context.py",
+        "timeout": 10
+      }
+    ]
+  }
+}

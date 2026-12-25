@@ -1,0 +1,2 @@
+#!/bin/sh
+exec python "$(dirname "$0")/commit_msg_check.py" "$1"
