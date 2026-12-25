@@ -28,6 +28,9 @@
 - **`workflow.execution_mode`（并发效率）**：
   - `serial`（默认）：单任务串行推进。
   - `swarm`（高效并行）：按 DAG 波次调度（`>= 2` 张文件严格互斥的就绪任务即可并行），叠加单任务内「契约先行」三线并行（`asset-producer` ∥ `dev` ∥ `verifier:SPEC_TESTS`）与跨波次设计预热；可与 `autonomous` 组合使用（配合 `/swarm` 或轻量并发 `invoke_subagent`）。
+- **`workflow.dev_backend`（编码执行后端，可选）**：
+  - `subagent`（默认）：由 Antigravity 内置 `dev` 子 Agent 完成编码与修复。
+  - `gemini_app`（利用本地 Gemini App 额度）：反重力负责任务拆解、设计契约与独立复查测试，通过解耦桥接脚本 `tools/gemini_app_bridge.py` 将编码与修复轮派发至本地 `Gemini.exe`「任务」模式（默认适配器为 `tools/gemini_app_uia_win_1_29_3_zh_cn.py`，可用环境变量 `GEMINI_APP_DISPATCH_SCRIPT` 或 `project.yaml` 覆盖）；以哨兵文件 `done.json` 为主、只读 UIA 探测为超时兜底，连续失败达 `escalation.pro_after_rejections` 时自动降级回内置 `dev`（`pro`）兜底修复。
 - **疑难 Bug / 时序与物理难题**：主 Agent 建议时由你手动触发 `/boost`。
 - **跨天大型重构或引擎迁移**：主 Agent 建议时由你手动触发 `/teamwork`。
 

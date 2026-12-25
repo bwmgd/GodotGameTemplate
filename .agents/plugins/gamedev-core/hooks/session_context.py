@@ -59,6 +59,7 @@ def main() -> int:
     rigor = "unknown"
     loop_mode = "interactive"
     exec_mode = "serial"
+    dev_backend = "subagent"
     has_project = False
 
     for root in candidates:
@@ -70,11 +71,12 @@ def main() -> int:
             rigor = _read_yaml_scalar(text, ["rigor"], "unknown")
             loop_mode = _read_yaml_scalar(text, ["workflow", "loop_mode"], "interactive")
             exec_mode = _read_yaml_scalar(text, ["workflow", "execution_mode"], "serial")
+            dev_backend = _read_yaml_scalar(text, ["workflow", "dev_backend"], "subagent")
             has_project = (root / "game" / "project.godot").is_file()
             break
 
     msg = (
-        f"[gamedev] stage={stage} engine={engine} rigor={rigor} loop={loop_mode} exec={exec_mode} project_initialized={str(has_project).lower()}. "
+        f"[gamedev] stage={stage} engine={engine} rigor={rigor} loop={loop_mode} exec={exec_mode} backend={dev_backend} project_initialized={str(has_project).lower()}. "
         "If stage is concept or game/project.godot is missing, suggest the start skill; otherwise use next-step."
     )
     out = {"injectSteps": [{"systemMessage": {"systemMessage": msg}}]}

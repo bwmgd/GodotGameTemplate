@@ -38,3 +38,6 @@ desktop.ini
 *.log
 !production/qa/**/*.log
 *~
+
+# Temporary agent dispatch handshakes
+production/dispatch/

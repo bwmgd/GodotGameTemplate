@@ -16,7 +16,7 @@
   - 收尾与发版：`cut`、`release`
 - **Hooks**：
   - `gamedev-session-context`（`SessionStart` -> `hooks/session_context.py`：注入 `project.yaml` 当前阶段/引擎/强度摘要）
-  - 配合仓库根目录 `.githooks/commit-msg`（`commit_msg_check.py`）校验英文 Conventional Commits；`workflow` 通过 `loop_mode`（`interactive` / `autonomous`）与 `execution_mode`（`serial` / `swarm`）两个正交开关组合控制执行方式。
+  - 配合仓库根目录 `.githooks/commit-msg`（`commit_msg_check.py`）校验英文 Conventional Commits；`workflow` 通过 `loop_mode`（`interactive` / `autonomous`）、`execution_mode`（`serial` / `swarm`）与 `dev_backend`（`subagent` / `gemini_app`）三个正交开关组合控制执行方式。
 
 ## 运行时约束与设计依据
 

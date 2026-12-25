@@ -16,6 +16,7 @@ Run parallel DAG waves (`workflow.execution_mode: swarm`) safely without Godot s
 2. Their `允许修改的文件` lists (both production files and `game/tests/` files) are **strictly disjoint**.
 3. Shared engine files (`project.godot`, `export_presets.cfg`, `default_bus_layout.tres`, autoload/input-map configs, top-level scene wiring) are **NOT** assigned to any parallel task — they belong to a single serial integration task in a later wave.
 4. Confirm with the user before starting if `workflow.loop_mode` is `interactive` (remind them swarm consumes quota faster than serial runs).
+5. **When `workflow.dev_backend: gemini_app`**: because local `Gemini.exe` shares one UIA window and working directory, **serialize coding dispatches** one task at a time via `build-feature` (do not run two Gemini App coding jobs concurrently). Antigravity can still parallelize `verifier` (`SPEC_TESTS`), `asset-producer`, and look-ahead Wave N+1 design pre-warming alongside the active Gemini App coding dispatch.
 
 ## Four Parallelism Layers
 

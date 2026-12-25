@@ -13,7 +13,7 @@ Determine the exact current state of the project and propose **one** clear next 
 ## Steps
 
 1. **Inspect project state.**
-   - Read `project.yaml` (`project.stage`, `engine.name`, `rigor`, `workflow.loop_mode`, `workflow.execution_mode`, `workflow.auto_advance_scope`).
+   - Read `project.yaml` (`project.stage`, `engine.name`, `rigor`, `workflow.loop_mode`, `workflow.execution_mode`, `workflow.dev_backend`, `workflow.auto_advance_scope`).
    - Check existence/status of `design/game-brief.md`, `design/art-bible.md`, `production/backlog.md`, `production/tasks/*.md`, and `production/cut-list.md`.
 
 2. **Match state to the single next action.**
@@ -28,4 +28,4 @@ Determine the exact current state of the project and propose **one** clear next 
    - `cut-list.md` approved and polish tasks done -> Run `release`.
 
 3. **Respond concisely in Simplified Chinese.**
-   - State: (1) current stage & `workflow` mode summary (`loop_mode` × `execution_mode`), (2) **the one recommended action** and why, and (3) which skill (or command) to run next.
+   - State: (1) current stage & `workflow` mode summary (`loop_mode` × `execution_mode` × `dev_backend`), (2) **the one recommended action** and why, and (3) which skill (or command) to run next.

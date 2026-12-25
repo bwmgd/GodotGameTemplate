@@ -35,10 +35,13 @@ Guide the user through setting up a new Godot 4.x GDScript game project in `Godo
       - `workflow.execution_mode`:
         - `serial` — **(Recommended)** one task card at a time.
         - `swarm` — DAG wave parallelism (`>= 2` disjoint ready tasks) + Spec-First 3-way parallelism + look-ahead design pre-warming.
+      - `workflow.dev_backend`:
+        - `subagent` — **(Recommended)** Antigravity built-in `dev` subagent executes code changes.
+        - `gemini_app` — dispatches coding/fix rounds to local `Gemini.exe` Task mode via `tools/gemini_app_bridge.py` (with sentinel `done.json` + read-only UIA fallback and auto-fallback to built-in `dev(pro)` after `pro_after_rejections` failures).
    5. **Project metadata**: Ask for `project.name` (human title + lowercase slug) and `studio_id` (reverse-DNS segment, e.g. `indie`, used for package IDs like `com.<studio_id>.<slug>`).
 
 3. **Write `project.yaml`.**
-   - Update `project.name`, `project.studio_id`, `project.stage: brief`, `engine.name: godot`, `engine.version` (`"auto"` so `scaffold.py` detects `godot --version`, or explicit `"4.x"`), `engine.godot.dimension`, `engine.godot.renderer`, `display.*`, `platforms.*`, `rigor`, and `workflow.*` (`loop_mode`, `execution_mode`, `auto_advance_scope`, `outer_loop_max_rejections`). Leave `art.direction: ""` to be decided freely during `art-direction`.
+   - Update `project.name`, `project.studio_id`, `project.stage: brief`, `engine.name: godot`, `engine.version` (`"auto"` so `scaffold.py` detects `godot --version`, or explicit `"4.x"`), `engine.godot.dimension`, `engine.godot.renderer`, `display.*`, `platforms.*`, `rigor`, and `workflow.*` (`loop_mode`, `execution_mode`, `dev_backend`, `auto_advance_scope`, `outer_loop_max_rejections`, `gemini_app.*`). Leave `art.direction: ""` to be decided freely during `art-direction`.
 
 4. **Initialize project `README.md` (方式 A).**
    - If `project.name` is non-empty and not `GodotGameTemplate`, replace the workspace root `README.md` with a concise Simplified Chinese README tailored to the new game project (title, verbatim user pitch/summary, target platforms, how to run/test/export, and a one-line footer: `基于 GodotGameTemplate 创建`).

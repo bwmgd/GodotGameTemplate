@@ -15,7 +15,7 @@ trigger: always_on
 
 ## 3. Repository Map
 - `design/` — Game brief, art bible, asset specs, art references, and system design docs.
-- `production/` — Backlog, task cards (`production/tasks/`), QA reports & evidence (`production/qa/`), asset manifest (`production/assets/manifest.json`), and release notes (`production/releases/`).
+- `production/` — Backlog, task cards (`production/tasks/`), QA reports & evidence (`production/qa/`), ephemeral Gemini App dispatch handshakes (`production/dispatch/`, gitignored), asset manifest (`production/assets/manifest.json`), and release notes (`production/releases/`).
 - `game/` — Godot project root (`project.godot`).
 - `tools/` — Sync and pipeline helper scripts.
 - `.agents/` — Studio plugins and definitions. Do not modify files under `.agents/` unless the user explicitly asks to customize the studio framework.
@@ -24,6 +24,7 @@ trigger: always_on
 ## 4. Roles and Write Scopes
 - **primary agent** (built-in main agent / `/swarm` coordinator): Writes `design/`, `production/` (except `production/qa/`), `project.yaml`, and data/config tuning files (e.g. `.json`, `.csv`, `.tres` tuning values). Never writes gameplay code in `game/`.
 - **dev** (subagent): Writes code, scenes, and unit tests under `game/` strictly scoped to the assigned task card (`production/tasks/T-xxx-*.md`) or an inline quick-fix brief from the primary agent. MUST NOT delete, skip, or weaken regression tests authored by `verifier` in `game/tests/`.
+- **Gemini App Task backend** (optional external executor when `workflow.dev_backend: gemini_app`): Coding and fix rounds are dispatched to local `Gemini.exe` Task mode via `tools/gemini_app_bridge.py` under the exact same task-card file boundaries and immutable regression-test contract; the primary agent runs `python tools/gemini_app_bridge.py check-boundaries --task <T-xxx>` before calling `verifier`, and falls back to Antigravity's built-in `dev` (`Model: "pro"`) when inner-loop failures reach `escalation.pro_after_rejections`.
 - **asset-producer** (subagent): Writes `game/assets/` and `production/assets/manifest.json` per approved asset specs.
 - **verifier** (subagent): Writes ONLY under `production/qa/` and `game/tests/` (for spec-first contract tests and TDD red-light regression tests/capture specs). Strictly forbidden from modifying `game/src/`, `game/scenes/`, `game/assets/`, `game/project.godot`, `design/`, `production/backlog.md`, or `project.yaml`.
 
@@ -49,7 +50,7 @@ trigger: always_on
   - On-demand thinking gates (skip for clear/routine tasks): suggest `reframe` before `brief` when the concept is vague or cross-genre; suggest `sharpen` before `plan-tasks` on high-risk tasks (core loop, difficulty curve, balance, 3D visuals/performance, complex UI).
   - Get explicit user approval before finalizing `design/game-brief.md`, `design/art-bible.md`, and `production/backlog.md`. `plan-tasks` is the gate before execution.
 - **Execution & Escalation** (`build-feature`, `build-milestone`, `next-step`):
-  - Follow the orthogonal `workflow.loop_mode` (`interactive` | `autonomous`) × `workflow.execution_mode` (`serial` | `swarm`) switches in `project.yaml`.
+  - Follow the orthogonal `workflow.loop_mode` (`interactive` | `autonomous`) × `workflow.execution_mode` (`serial` | `swarm`) × `workflow.dev_backend` (`subagent` | `gemini_app`) switches in `project.yaml`.
   - Follow `escalation` in `project.yaml`: after `pro_after_rejections` inner-loop verifier FAILs, spawn a fresh `dev` subagent with `Model: "pro"`; after `boost_after_rejections` FAILs, stop and suggest `/boost`. In `autonomous` outer loop, halt and escalate when `外环打回次数` exceeds `workflow.outer_loop_max_rejections`.
   - Recommend `/teamwork` only for one-off large migrations or multi-day cross-cutting overhauls.
 - **Subagent Escalations**: When a subagent returns `STATUS: NEEDS_DECISION` or `VERDICT: ESCALATE`, check `design/game-brief.md` and `design/art-bible.md` first. Ask the user only if the choice genuinely impacts player experience, scope, or schedule.

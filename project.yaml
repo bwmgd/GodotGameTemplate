@@ -22,8 +22,17 @@ rigor: light                # light | full
 workflow:
   loop_mode: interactive        # interactive | autonomous (product->design->code<->test->product/design acceptance->regression)
   execution_mode: serial        # serial | swarm (DAG waves >= 2 + spec-first parallelism + look-ahead design)
+  dev_backend: subagent         # subagent | gemini_app (delegate coding/fixes to local Gemini.exe Task mode via tools/gemini_app_bridge.py)
   auto_advance_scope: milestone # milestone | full
   outer_loop_max_rejections: 2  # max product/design acceptance rejections per task before halting
+  gemini_app:
+    adapter_script: "tools/gemini_app_uia_win_1_29_3_zh_cn.py" # override via env GEMINI_APP_DISPATCH_SCRIPT or external script
+    exe_path: ""                # optional Gemini.exe full path (auto-detected if empty)
+    model: ""                   # optional model override in Gemini App (empty = keep current)
+    wait_timeout_seconds: 900   # max seconds to wait for done.json before waking up
+    idle_fallback_after_seconds: 180 # start read-only UIA idle fallback probe after this many seconds
+    auto_attach_tool_dirs: true # auto-attach local Godot & Python dirs so Gemini App Task mode can run self-checks
+    extra_folders: []           # optional additional local directories to attach alongside the repo
 art:
   direction: ""             # chosen in art-direction (e.g. stylized | pixel | minimal-vector | hand-drawn | realistic-pbr)
 swarm:
